@@ -104,6 +104,7 @@ export default function DestinationCard({
         bookingType: "lodging",
         startDate: checkIn,
         endDate: checkOut,
+        placement: "card",
       }),
       icon: "\uD83C\uDFE8",
     },
@@ -134,6 +135,10 @@ export default function DestinationCard({
       url: buildExpediaAffiliateUrl({
         destination: destinationLabel,
         bookingType: "flights",
+        startDate: checkIn,
+        endDate: checkOut,
+        origin: originCity,
+        placement: "card",
       }),
       icon: "\uD83C\uDFE8",
     },
@@ -152,6 +157,9 @@ export default function DestinationCard({
       url: buildExpediaAffiliateUrl({
         destination: destinationLabel,
         bookingType: "cars",
+        startDate: checkIn,
+        endDate: checkOut,
+        placement: "card",
       }),
       icon: "\uD83C\uDFE8",
     },

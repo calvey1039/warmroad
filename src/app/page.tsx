@@ -535,6 +535,7 @@ export default function Home() {
                   bookingType: "lodging",
                   startDate: checkIn,
                   endDate: checkOut,
+                  placement: "map",
                 }),
                 vrbo: `https://www.vrbo.com/search?destination=${encodedDest}&startDate=${checkIn}&endDate=${checkOut}&adults=2&affcid=ncpxw7r`,
                 booking: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&ued=${encodeURIComponent(`https://www.booking.com/searchresults.html?ss=${d.name}, ${d.state}&checkin=${checkIn}&checkout=${checkOut}`)}`,
@@ -544,6 +545,9 @@ export default function Home() {
                 expedia_flights: buildExpediaAffiliateUrl({
                   destination: destinationLabel,
                   bookingType: "flights",
+                  startDate: checkIn,
+                  endDate: checkOut,
+                  placement: "map",
                 }),
                 booking_flights: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&campaign=flights&ued=${encodeURIComponent("https://www.booking.com/flights/index.html")}`,
               };
@@ -551,6 +555,9 @@ export default function Home() {
                 expedia_cars: buildExpediaAffiliateUrl({
                   destination: destinationLabel,
                   bookingType: "cars",
+                  startDate: checkIn,
+                  endDate: checkOut,
+                  placement: "map",
                 }),
                 booking_cars: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&campaign=CarRentals&ued=${encodeURIComponent("https://www.booking.com/cars/index.html")}`,
               };
