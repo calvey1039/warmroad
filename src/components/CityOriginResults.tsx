@@ -169,6 +169,7 @@ export default function CityOriginResults({
                 href={buildExpediaAffiliateUrl({
                   destination: `${dest.name}, ${dest.state}`,
                   bookingType: "lodging",
+                  placement: "city_origin",
                 })}
                 target="_blank"
                 rel="noopener noreferrer"

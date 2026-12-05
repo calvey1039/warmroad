@@ -16,7 +16,7 @@ import {
 import type { HourlyForecast } from "@/lib/weather";
 import { buildExpediaAffiliateUrl } from "@/lib/expedia-affiliate";
 
-function BookingLinks({ destinationName, destinationState }: { destinationName: string; destinationState: string }) {
+function BookingLinks({ destinationName, destinationState, origin, travelDate }: { destinationName: string; destinationState: string; origin?: string; travelDate?: string }) {
   const destinationLabel = `${destinationName}, ${destinationState}`;
   const encodedDest = encodeURIComponent(destinationLabel);
   const tomorrow = new Date();
@@ -27,20 +27,31 @@ function BookingLinks({ destinationName, destinationState }: { destinationName: 
   const checkInStr = fmt(tomorrow);
   const checkOutStr = fmt(checkOut);
 
+  // Expedia uses the departure date the user picked on this page when available.
+  const expediaStart = travelDate || checkInStr;
+  const expediaEnd = (() => {
+    if (!travelDate) return checkOutStr;
+    const d = new Date(`${travelDate}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 2);
+    return fmt(d);
+  })();
+  const expedia = (bookingType: "lodging" | "flights" | "cars") =>
+    buildExpediaAffiliateUrl({ destination: destinationLabel, bookingType, startDate: expediaStart, endDate: expediaEnd, origin: bookingType === "flights" ? origin : undefined, placement: "route_weather" });
+
   const lodgingSites = [
-    { id: "expedia", name: "Expedia", url: buildExpediaAffiliateUrl({ destination: destinationLabel, bookingType: "lodging", startDate: checkInStr, endDate: checkOutStr }), icon: "\uD83C\uDFE8" },
+    { id: "expedia", name: "Expedia", url: expedia("lodging"), icon: "\uD83C\uDFE8" },
     { id: "vrbo", name: "VRBO", url: `https://www.vrbo.com/search?destination=${encodedDest}&startDate=${checkInStr}&endDate=${checkOutStr}&adults=2&affcid=ncpxw7r`, icon: "\uD83C\uDFE1" },
     { id: "booking", name: "Booking.com", url: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&ued=${encodeURIComponent(`https://www.booking.com/searchresults.html?ss=${destinationName}, ${destinationState}&checkin=${checkInStr}&checkout=${checkOutStr}`)}`, icon: "\uD83C\uDD71\uFE0F" },
     { id: "hotels", name: "Hotels.com", url: `https://www.hotels.com/Hotel-Search?destination=${encodedDest}&startDate=${checkInStr}&endDate=${checkOutStr}&rooms=1&adults=2&affcid=FpWwOIV`, icon: "\uD83C\uDFE9" },
   ];
 
   const flightSites = [
-    { id: "expedia_flights", name: "Expedia", url: buildExpediaAffiliateUrl({ destination: destinationLabel, bookingType: "flights" }), icon: "\uD83C\uDFE8" },
+    { id: "expedia_flights", name: "Expedia", url: expedia("flights"), icon: "\uD83C\uDFE8" },
     { id: "booking_flights", name: "Booking.com", url: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&campaign=flights&ued=${encodeURIComponent("https://www.booking.com/flights/index.html")}`, icon: "\uD83C\uDD71\uFE0F" },
   ];
 
   const carSites = [
-    { id: "expedia_cars", name: "Expedia", url: buildExpediaAffiliateUrl({ destination: destinationLabel, bookingType: "cars" }), icon: "\uD83C\uDFE8" },
+    { id: "expedia_cars", name: "Expedia", url: expedia("cars"), icon: "\uD83C\uDFE8" },
     { id: "booking_cars", name: "Booking.com", url: `https://www.awin1.com/cread.php?awinmid=6776&awinaffid=2785874&campaign=CarRentals&ued=${encodeURIComponent("https://www.booking.com/cars/index.html")}`, icon: "\uD83C\uDD71\uFE0F" },
   ];
 
@@ -301,7 +312,7 @@ export default function RouteWeatherTool({ destId }: RouteWeatherToolProps) {
         <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-0.5">
           {Math.round(dist)} miles &middot; {formatDriveTime(driveHours)} drive
         </p>
-        <BookingLinks destinationName={destination.name} destinationState={destination.state} />
+        <BookingLinks destinationName={destination.name} destinationState={destination.state} origin={originName !== "Your Location" ? originName : undefined} travelDate={selectedDate} />
       </div>
 
       {/* Departure Date and Time dropdowns */}
