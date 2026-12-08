@@ -15,6 +15,7 @@ import { getWeatherCategory, hasGreatWeekend as computeGreatWeekend } from "@/li
 import { formatDriveTime, calculateFuelCost, formatFuelCost } from "@/lib/distance";
 import { getLodgingEstimate } from "@/lib/lodging-estimates";
 import { buildExpediaAffiliateUrl } from "@/lib/expedia-affiliate";
+import { buildViatorAffiliateUrl } from "@/lib/viator-affiliate";
 
 interface TempFilterConfig {
   min: number | null;
@@ -185,10 +186,10 @@ export default function DestinationCard({
 
   const activitiesSites = [
     {
-      id: "tripadvisor",
-      name: "Tripadvisor",
-      url: `https://www.tripadvisor.com/Search?q=${encodeURIComponent(`${name}, ${state}`)}`,
-      icon: "🦉",
+      id: "viator",
+      name: "Viator",
+      url: buildViatorAffiliateUrl(destinationLabel),
+      icon: "🎟️",
     },
     {
       id: "spookystops",
