@@ -39,9 +39,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://api.open-meteo.com" />
         <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
-        <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://b.basemaps.cartocdn.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://c.basemaps.cartocdn.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://server.arcgisonline.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
       </head>
       <body suppressHydrationWarning className="antialiased">
